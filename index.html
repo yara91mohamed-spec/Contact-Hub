@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="the description">
+    <title>Contacts Form</title>
+    <link rel="stylesheet" href="all.min.css">
+    <link rel="stylesheet" href="bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="media.css">
+  </head>
+
+ <body>
+  <!-- NAVBAR (+ FORM) -->
+  <header class="navbar">
+    <!-- LEFT SECTION -->
+    <div class="left">
+      <div class="logo-box">
+        <i class="fa-solid fa-address-book"></i>
+      </div>
+
+      <div class="titles">
+        <h1>Contact<span>Hub</span></h1>
+        <p>Smart Contact Manager</p>
+      </div>
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="right">
+      <!-- Add Contact Button -->
+      <button id="addBtn" class="add-btn">
+        <i class="fa-solid fa-plus"></i> Add Contact
+      </button>
+
+      <!-- Navbar Icons -->
+      <i class="fa-regular fa-bell icon"></i>
+      <i class="fa-solid fa-gear icon"></i>
+      <img src="image/imgi_4_testi-2 (1).jpg" class="avatar" />
+    </div>
+
+    <!-- ========= MODAL ========= -->
+    <div id="contactModal" class="modal">
+      <div class="modal-content">
+        <span id="closeModal" class="close-btn">&times;</span>
+        <h2 class="modal-title">Add New Contact</h2>
+
+        <!-- Avatar Upload -->
+        <div class="avatar-box">
+          <div class="avatar-circle">
+            <img id="updateImage" src="" alt="" />
+            <i class="fa-solid fa-user"></i>
+          </div>
+
+          <label class="change-photo">
+            <i class="fa-solid fa-camera"></i> Change Photo
+            <input type="file" id="uploadPhoto" hidden />
+          </label>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <form id="contactForm" class="contact-form">
+          <label>Full Name</label>
+          <input id="name" type="text" placeholder="Enter full name" />
+
+          <label>Email Address</label>
+          <input id="email" type="email" placeholder="name@example.com" />
+
+          <label>Phone Number</label>
+          <input id="phone" type="text" placeholder="e.g., 01012345678" />
+
+          <label>Address</label>
+          <input id="address" type="text" placeholder="Enter address" />
+
+          <label>Group</label>
+          <select id="group">
+            <option value="">Select a group</option>
+            <option>Family</option>
+            <option>Work</option>
+            <option>Friends</option>
+          </select>
+
+          <label>Notes</label>
+          <textarea
+            id="notes"
+            placeholder="Add notes about this contact"></textarea>
+
+          <div class="options">
+            <label>
+              <input id="favorite" type="checkbox" />
+              <i class="fa-solid fa-star" style="color: #fbbf24"></i> Favorite
+            </label>
+
+            <label>
+              <input id="emergency" type="checkbox" />
+              <i class="fa-solid fa-heart-pulse" style="color: #ef4444"></i>
+              Emergency
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="cancelBtn" class="cancel">
+              Cancel
+            </button>
+            <button type="button" id="saveBtn" class="save">
+              ✔ Save Contact
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN BODY -->
+  <section class="page">
+    <!-- ======== STAT BOXES ======== -->
+    <div class="stats-row">
+      <div class="card blue">
+        <div class="icon-box">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="info">
+          <p class="label">TOTAL</p>
+          <h2 id="totalCount">0</h2>
+        </div>
+      </div>
+
+      <div class="card yellow">
+        <div class="icon-box">
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <div class="info">
+          <p class="label">FAVORITES</p>
+          <h2 id="favCount">0</h2>
+        </div>
+      </div>
+
+      <div class="card red">
+        <div class="icon-box">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <div class="info">
+          <p class="label">EMERGENCY</p>
+          <h2 id="emCount">0</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== MAIN CONTENT ======== -->
+    <div class="main-content">
+      <h2>All Contacts</h2>
+      <p class="subtitle">Manage and organize your 0 contacts</p>
+
+      <!-- ======== Search box ======== -->
+      <div class="searchBox">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          id="searchBox"
+          type="text"
+          placeholder="Search by name, phone, or email..." />
+      </div>
+
+      <!-- CONTACT LIST -->
+      <div class="contactList" id="contactList"></div>
+    </div>
+
+    <!-- ======== RIGHT SIDE ======== -->
+    <div class="side-content">
+      <!-- Favorites -->
+      <div class="side-card fav">
+        <div class="top">
+          <div class="icon-box"><i class="fa-solid fa-star"></i></div>
+          <div>
+            <h3>Favorites</h3>
+            <p>Quick access to starred contacts</p>
+          </div>
+        </div>
+        <div class="bottom">No favorites yet</div>
+      </div>
+
+      <!-- Emergency -->
+      <div class="side-card emergency">
+        <div class="top">
+          <div class="icon-box"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div>
+            <h3>Emergency</h3>
+            <p>Important contacts for urgent calls</p>
+          </div>
+        </div>
+        <div class="bottom">No emergency contacts</div>
+      </div>
+    </div>
+  </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
